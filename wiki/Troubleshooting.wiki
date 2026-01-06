@@ -1,0 +1,44 @@
+How to restore information if something goes wrong and you have no backup.
+
+== General ==
+Don't use Windows repair feature, it will repair nothing, only further mess up your drive.
+
+If the following advises did not help please visit forum's [https://diskcryptor.net/forum/index.php?board=11.0 Troubleshooting] section.
+
+== Encryption Troubles ==
+=== I have encrypted my system/boot partition. Now my computer does not boot. ===
+# Your computer has UEFI that is not supported by DiskCryptor's bootloader.
+## Boot from Live Media with DC (or connect your drive to another system with DC).
+## Mount and Decrypt encrypted partition(s).
+## Remove the bootloader through bootloader configuration.
+## Restart the computer and go into machine settings.
+## Change the boot mode to UEFI with Secureboot or Legacy BIOS.
+## Restart. [https://diskcryptor.net/forum/index.php?topic=5321.msg12696#msg12696 forum]
+# Your computer has UEFI and system drive formatted to GPT that are not supported by DiskCryptor's bootloader.
+## Decrypt and Change boot mode from UEFI to Legacy BIOS (see above).
+## Convert system disk from GPT to MBR. [https://diskcryptor.net/forum/index.php?topic=5132 forum]
+
+=== I have encrypted my system partition but DC bootloader does not accept password.===
+# National symbols in password. If your keyboard has QWERTZ or AZERTY layout, then you can use symbols only from the following sets: [a-z][A-Z][0-9].
+## Boot from Live Media with DC (or connect your drive to another system with DC) to mount, check for bootloader or decrypt volume.
+#
+
+== Routine Troubles ==
+=== I did nothing, encrypted system just does not boot anymore. ===
+# Boot from Live Media with DC (or connect your drive to another system with DC) to mount, check for bootloader or decrypt volume.
+[https://diskcryptor.net/forum/index.php?topic=5430 forum]
+
+=== I have accidentally formatted mounted encrypted partition. ===
+Decrypt partition and use any data recovery software.
+[https://diskcryptor.net/forum/index.php?topic=308 forum]
+
+=== I have accidentally formatted unmounted encrypted partition. ===
+
+
+=== I have deleted second partition and system does not boot anymore. ===
+
+=== I have "Error 4" when trying to mount encrypted volume ===
+# Password is not correct.
+# Your volume header is corrupted.
+## Restore header from backup. [https://diskcryptor.net/forum/index.php?topic=5401 forum]
+## ?

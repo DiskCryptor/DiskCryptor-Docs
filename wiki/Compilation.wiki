@@ -1,0 +1,25 @@
+== Compiling DiskCryptor ==
+This article will aid you if you would like to compile DiskCryptor from sources on your own. You may want to do that if you would like to make changes to functionality of the program, or if you want to make some fixes in the program yourself, or if you want to be in an absolute control of your security and trust only the compiles of the programs you use that you have made yourself. For the process you will need a number of tools that you can get for free from their creators.
+
+=== Compilation tools ===
+# [https://msdn.microsoft.com/library/windows/hardware/ff557573 Windows Driver Kit (WDK)]. The latest version of WDK is offered on the Microsoft site, as well as previous releases (in an archive), you can use any of those. Install WDK, then create "DDK" environment variable, and point it to your WDK installation. In my case this is <tt>C:\WinDDK\6000\</tt>.
+# [https://www.visualstudio.com/en-US/products/visual-studio-express-vs Microsoft Visual Studio]. When using Express Edition, after its install you will need to open "Tools ? Options", then go to <tt>Projects and Solutions ? VC++ Directories</tt> and add path (not required for the full version of Visual Studio):
+#* <tt>$(DDK)\bin\x86</tt> into ''Executable files'';
+#* <tt>$(DDK)\inc\mfc42</tt> into ''Include Files''.
+: {{Note|Express Edition does not have 64-bit compiler, therefore you need full version of Visual Studio in order to compile x64 version of DiskCryptor.}}
+<ol start="3"><li>[http://flatassembler.net/download.php Flat Assembler (FASM)]. After its install you would need to set the "fasm" environment variable, and point it to the folder where FASM is installed.</li>
+<li> [http://www.tortall.net/projects/yasm/ Yasm Modular Assembler] would need to be placed in any folder that is included in the %path% environment variable.</li></ol>
+
+=== Project compilation ===
+# Open <tt>dcrypt.sln</tt> project file in Visual Studio and select required:
+#* configuration (debug/release)
+#* platform (Win32/x64)
+# Do Build Solution.
+The end result of compilation will be found in the folder that is appropriate to the chosen configuration and platform.
+
+== Building BartPE plugin ==
+# Perform compilation for Release configuration and Win32 platform.
+# Then run <tt>make_bartpe.bat</tt> file. The result of compilation will be located in "bartpe" folder.
+To learn how to make a disk with this plugin, - please refer to the article "[[LiveCD|Windows LiveCD integration]]".
+
+{{Languages}}

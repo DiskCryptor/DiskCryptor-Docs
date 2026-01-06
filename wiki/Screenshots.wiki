@@ -1,0 +1,20 @@
+{|
+|-valign="top"
+|Main window
+[[File:DC_scr_main.png|DiskCryptor Main window]]
+|About
+[[File:DC_scr_about.png|DiskCryptor About]]
+
+|-valign="top"
+|Bootloader Configuration
+[[File:DC_scr_bootconfig.png|DiskCryptor Bootloader Configuration]]
+|General settings
+[[File:DC_scr_settings.gif|DiskCryptor Settings]]
+
+|-valign="top"
+|Setting password for volume encryption
+[[File:DC_scr_encr.png|DiskCryptor Encryption - Password]]
+| Image-file encryption
+[[File:DC_scr_CD_encr.png|DiskCryptor Image Encryption]]
+|
+|}

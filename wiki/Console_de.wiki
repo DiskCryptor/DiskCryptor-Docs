@@ -1,0 +1,175 @@
+== Kommandos der DiskCryptor Konsolen Version (dccon.exe)==
+Beginnend mit Version 0.3 hat DiskCryptor auch eine Kommandozeilen Schnittstelle, welche das Ausführen der meisten Funktionen erlaubt.
+Durch Starten des Programms dccon.exe ohne Parameter erscheint die Liste der möglichen Kommandos mit einer kurzen Beschreibung:
+
+{{Console}}
+
+=== Regeln zur Namensgebung von Festplatten und Partitionen ===
+
+Einige Kommandos erfordern die Angabe, auf welche Festplatte oder Partition sie sich beziehen. Eine Partition lässt sich mittels Ordnungszahl oder Mountpoint benennen. Jede beliebige Partition hat eine Ordnungszahl, selbst wenn sie keinem Mountpoint zuzuordnen ist. Diese sieht wie folgt aus: pt0, pt1 ... pt[n]. Der Mountingpoint ist entweder der Buchstabe der Festplatte, oder der volle Pfad (falls sie in einen NTFS Ordner gemountet ist). Die Liste der verfügbaren Partitionen erhält man mittels Kommando -enum.
+
+Die Kommandos, welche sich auf den Bootloader beziehen, verlangen die Angabe einer Festplatte anstelle einer Partition. Eine Festplatte benennt man hd0, hd1 ... hd[n]. Die Liste der verfügbaren Festplatten erhält mat mittels Kommando "-boot -enum".
+
+=== Kommandos zur Installation/Deinstallation ===
+
+{| class="wikitable sortable" border="1" width="100%"
+! width="20%" |Kommando !! class="unsortable" | Zweck
+|-
+| -version
+| Zeigt die Programm Version an.
+|-
+| -install
+| Installiert den DiskCryptor Treiber auf dem System.
+|-
+| -remove
+| Entfernt den DiskCryptor Treiber vom System.
+|-
+| -update
+| Datiert den DiskCryptor Treiber auf eine neuere Version auf.
+|-
+|}
+
+=== Kommandos, welche Partitionen betreffen ===
+Um diese Kommandos auszuführen, muss der DiskCryptor Treiber installiert sein. Um den Treiber zu installieren oder zu aktualisieren, können die Befehle der oben beschreibenen Gruppe verwendet werden.
+
+{| class="wikitable sortable" border="1" width="100%"
+! width="20%" |Command !! class="unsortable" | Action
+|-
+| -enum
+| Displays information about all supported disk partitions.
+|-
+| -info [device]
+| Displays information about a partition.
+|-
+| -mount [device]
+| Prompts for a password and mounts an encrypted partition.
+|-
+| -mountall
+| Attempts to mount all encrypted partitions, passwords to which reside in the memory. If no partitions were possible to mount, then a password is prompted to be entered, and the program tries to mount partitions again.
+|-
+| -unmount [device] [-f]
+| Dismounts the mounted partition. The "-f" key allows to dismount a partition even if it has open or in use files. 
+|-
+| -unmountall
+| Forcibly dismounts all mounted partitions. All open files will be forced to close.
+|-
+| -encrypt [device] [wipe mode] [key params]
+| Encrypts an unencrypted partition. The "wipe mode" parameter allows to utilize safe data wipe algorithms, to destroy the original contents of the partition, in order to prevent the data recovery using magnetic force microscopy.
+|-
+| -decrypt [device] [enc params]
+| Decrypts an encrypted partition. Partition has to be mounted when executing this command.
+|-
+| -chpass  [device] [enc params]
+| Changes the password of an encrypted partition. Partition has to be mounted when executing this command.
+|-
+| -reencrypt [device] [enc params]
+| Performs re-encryption of all data, including the change of master key. Allows to change an encryption algorithm.
+|-
+| -format [device] [params] [enc params]
+| Creates an empty encrypted partition. To specify a file system, please use keys -raw, -fat, -fat32, -exfat and -ntfs. Key -q performs quick format, without filling the whole partition with random numbers. Appropriate to apply when formatting a partition that was previously encrypted with DiskCryptor.
+|-
+| -backup [device] [file] [enc params]
+| Creates a backup copy of partition's functionary information for its recovery in case of damage or accidental formatting.
+|-
+| -restore [device] [file] [enc params]
+| Restores partition's functionary information from a backup copy.
+|-
+| -enciso [src] [dst] [params]
+| Encrypts CD/DVD .iso image. This command allows for creation of encrypted optical disk media.
+|}
+
+'''enc params''' — standard set of encryption settings that includes the following switches:
+
+{| class="wikitable sortable" border="1" width="100%"
+! width="20%" |Command !! class="unsortable" | Action
+|-
+| -p [password]
+| Allows to set password from command line.
+{{Note|Windows does not allow to set unconditioned symbols in command line. If your password has the following special symbols - ", > , <, then please use interactive mode to enter your password.}}
+|- 
+| -kf [keyfiles path]
+| Allows to use key files.
+|- 
+| -op [password]
+| Enter old password from command line. (only -chpass).
+|-
+| -np [password]
+| Enter new password from command line. (only -chpass).
+|-
+| -okf [keyfiles path]
+| Enter old key file from command line. (only -chpass).
+|-
+| -nkf [keyfiles path]
+| Enter new key file from command line. (only -chpass).
+|}
+
+=== Dienstkommandos ===
+{| class="wikitable sortable" border="1" width="100%"
+! width="20%" |Kommando !! class="unsortable" | Zweck
+|-
+| -clean
+| Löscht alle im Speicher des Treibers vorhandenen Passworte.
+|-
+| -speedtest
+| Macht einen Geschwindigkeitstest der Verschlüsselung.
+|-
+| -config
+| Ruft das Konfigurationsmenü auf.
+|-
+| -bsod
+| Löscht alle im Speicher vorhandenen Passworte und Schlüssel und stösst einen Notabbruch des Windowssystem an.
+{{warning/de|Alle nicht gespeicherten Daten gehen verloren. Bitte brauchen Sie dieses Kommando mit Vorsicht.}}
+|}
+
+=== Kommandos, die den Bootloader betreffen ===
+
+Um Windows auf einer verschlüsselten Partition zu starten, muss der Bootloader von DiskCryptor installiert sein. Beim Verschlüsseln der Boot- oder Systempartition offeriert das Programm automatisch, den Bootloader mit den Standardeinstellungen zu installieren. Standardmässig wird der Bootloader auf derjenigen Festplatte installiert, von der gebootet wurde. Beachten Sie, dass die Systempartition nicht zwingend auf der Bootdisk sein muss, was in Multiboot Konfigurationen oft der Fall ist.Der Bootloader kann auf einer Festplatte, einer CDROM, einer Diskette oder einer USB-Disk installiert werden. Die Kommandos dieser Gruppe sind ohne Installation des Treibers verfügbar.
+
+{| class="wikitable sortable" border="1" width="100%"
+! width="20%" |Kommando !! class="unsortable" | Zweck
+|-
+| -boot -enum
+| Zeigt Informationen über die vorhandenen Festplatten an.
+|-
+| -boot -setmbr [hdd]
+| Installiert den Bootloader auf HDD mit einer Standardkonfiguration.
+|-
+| -boot -delmbr [hdd]
+| Entfernt den Bootloader von HDD.
+|-
+| -boot -updmbr [hdd]
+| Datiert den Bootloader auf die neuste Version auf. Dabei bleiben die Einstellungen gleich.
+|-
+| -boot -setpar [partition root]
+| Installiert den Bootloader auf ein externes Gerät. Das Kommando ist für USB-Geräte und Disketten. Falls das Gerät nicht fürs Booten formattiert wurde, offeriert das Programm es entsprechend zu formattieren. Als Parameter akzeptiert das Programm den Buchstaben der Partition oder den Pfad des Mountingpoints.
+|-
+| -boot -makeiso [file]
+| Erstellt eine .iso Datei zum Booten ab CDROM.
+|-
+| -boot -makepxe [file]
+| Erstellt eine Datei fürs Booten übers Netzwerk via PXE.
+|-
+| -boot -config  [hdd/file]
+| Startet das Bootloader Konfigurationsmenü. Als Parameter kann man Festplatten angeben, Buchstaben von Partitionen (nur für externe Geräte), oder einen Pfad zu einer Bootloaderdatei.
+|}
+
+== Kommandos für Geschwindigkeitstests ==
+
+Das Dienstprogramm diskspeed kann zum Bestimmen der Lese-/Schreibgeschwindigkeit von Partitionen benutzt werden. Das Testen kann entweder in einem linearen Lesemodus oder in einem sequenziellen Lese-/Schreibmodus vorgenommen werden. Der erste Modus entspricht dem Kopieren einer grossen Datei, während der zweite Modus dem Arbeiten mit vielen kleinen Dateien entspricht.
+
+<pre>
+diskspeed [disk] [type] [-b] [block size]
+  disk  - Partition, auf welcher der Geschwindigkeitstest ausgeführt werden soll
+  type  - Modus
+    -r  - linearer Lesemodus
+    -rw - sequenzieller Lese-/Schreibmodus
+  -b    - Blockgrösse in KBytes (optional)
+</pre>
+
+Beispiele:
+<pre>
+diskspeed c: -r
+diskspeed c: -rw -b 1024
+</pre>
+
+{{Languages|Console}}

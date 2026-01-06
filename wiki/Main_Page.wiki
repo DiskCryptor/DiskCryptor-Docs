@@ -1,0 +1,158 @@
+{|style="width: 100%; margin-top: 1em; background-color: #fcfcfc; border: 1px #ccc solid;"
+|style="width: 7%; padding-left: 0.4em"|
+[[File:DiskCryptor_logo.png|link=]]
+|style="color: #000"|
+{|style="width: 90%; border: 0px none; background: none;"
+|style="width: 90%; text-align: center; white-space: nowrap;"|
+<div style="font-size:180%; margin: 0; padding: 0.1em;">'''DiskCryptor'''</div>Open source partition encryption solution
+|}
+|style="font-size: 90%; width: 25%;"|
+* [[Compilation|DiskCryptor Compilation]]
+* [[Console|Console version commands]]
+* [[Bootloader|Bootloader options]]
+|style="font-size: 90%; width: 25%;"|
+* [[LiveCD|Windows LiveCD integration]]
+* [[RNG|Random Number Generator]]
+* [[Volume|Encrypted partition format]]
+|}
+
+{|style="border-spacing: 0px; margin: 0px -8px;"
+|width="50%" style="vertical-align:top;"|
+{|width="100%" cellpadding="2" cellspacing="5" style="vertical-align: top;"
+! <h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Description</h2>
+|-
+|DiskCryptor is an open encryption solution that offers encryption of all disk partitions, including the system partition. The fact of openess goes in sharp contrast with the current situation, where most of the software with comparable functionality is completely proprietary, which makes it unacceptable to use for protection of confidential data.
+
+Originally DiskCryptor was developed as a replacement for DriveCrypt Plus Pack and PGP {{acronym|WDE|Whole Disk Encryption}}. However the current aim of the project is to create the best product in its category. Moreover, in the future, considerable effort will be devoted to the creation of detailed documentation, explaining the internal mechanics of the program, which would be the best confirmation and demonstration of its security.
+
+DiskCryptor releases from 0.1 to 0.4 were fully compatible with TrueCrypt, as they used a corresponding partition format and encrypted data with AES-256 algorithm in LRW mode. Starting from DiskCryptor 0.5, the program relies upon its own partition format, developed specifically for encrypting partitions with data on them, as TrueCrypt format has been originally meant for creation of empty volumes. That move allowed for an increase in DiskCryptor's stability, eliminated many problems associated with file systems, and created an optimal format for further development of the program.
+|-
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Program Features</h2>
+|-
+|
+* '''Support of [https://en.wikipedia.org/wiki/Advanced_Encryption_Standard AES], [https://en.wikipedia.org/wiki/Twofish Twofish], [https://en.wikipedia.org/wiki/Serpent_(cipher) Serpent] encryption algorithms''', including their combinations.
+** Transparent encryption of disk partitions.
+** Full support for dynamic disks.
+** Support for disk devices with large sector size (important for [https://en.wikipedia.org/wiki/RAID hardware RAID] operation).
+* '''High performance''', comparable to efficiency of a non-encrypted system.
+** Support for hardware AES acceleration:
+*** AES New Instructions set on recent [http://software.intel.com/en-us/articles/intel-advanced-encryption-standard-instructions-aes-ni Intel] and AMD CPUs;
+*** [http://www.via.com.tw/en/initiatives/padlock/hardware.jsp PadLock extensions] on VIA processors.
+** Support for the SSD [https://en.wikipedia.org/wiki/Trim_(computing) TRIM] extension.
+* '''Broad choice in configuration of booting''' an encrypted OS. Support for various multi-boot options.
+** Full compatibility with third party boot loaders ([https://en.wikipedia.org/wiki/LILO_(boot_loader) LILO], [https://en.wikipedia.org/wiki/GNU_GRUB GRUB], etc.).
+** Encryption of system and bootable partitions with pre-boot authentication.
+** Option to place boot loader on external media and to authenticate using the key media.
+** Support for key files.
+* '''Full support for external storage devices'''.
+** Option to create encrypted CD and DVD disks.
+** Full support for encryption of external USB storage devices.
+** Automatic mounting of disk partitions and external storage devices.
+* Support for hotkeys and optional command-line interface (CLI).
+* '''Open license''' [https://en.wikipedia.org/wiki/GNU_General_Public_License GNU GPLv3].
+|-
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Supported OS</h2>
+|-
+|
+{| border="0" width="100%"
+!align="left" width="50%" colspan="2"|Operating System
+!align="left" width="25%" |Service Pack
+!align="left" width="25%" |Bitness
+|-
+|Windows || 2000*          || SP0-SP4 || x86
+|-
+|        || XP             || SP0-SP3 || x86, x64
+|-
+|        || Server 2003    || SP0-SP2 || x86, x64
+|-
+|        || Vista          || SP0-SP2 || x86, x64
+|-
+|        || Server 2008    || SP0-SP2 || x86, x64
+|-
+|        || 7              ||         || x86, x64
+|-
+|        || Server 2008 R2 ||         || x64
+|-
+|        || 8, 8.1         ||         || x86, x64
+|-
+|        || Server 2012    ||         || x64
+|}
+<br>
+<div style="font-size:85%;">* Supported by DiskCryptor =<0.9.</div>
+|}
+|width="50%" style="vertical-align:top; border-left: 1px #ccc solid;"|
+{|width="100%" cellpadding="2" cellspacing="5" style="vertical-align:top;"
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Current Version</h2>
+|-
+|style="text-align: left;"|
+{| border="0" cellpadding="0" cellspacing="0" width="100%"
+|width="20%" |<span style="color:silver">Version</span> ||width="20%" |<span style="color:silver">Status</span> ||width="20%" |<span style="color:silver">Date</span>
+|
+|align="center" rowspan="4" style="font-size: 100%; width: 40%;"| 
+<div style="border:2px outset #cccccc; background:#dddddd; margin:5px; padding:5px; white-space:nowrap;">
+<span style="padding-left:5px; font-size:130%; font-weight:bold;">[[Downloads|Download]]</span></div>
+|-
+|1.1.846.118  ||Stable  ||09.07.2014
+|-
+| 
+|-
+|align="center" colspan="3" |''[https://diskcryptor.net/forum/index.php?topic=5424 Forum thread]''
+|}
+|-
+|
+'''Features are <span style="color:red">NOT supported</span> when encrypting system/boot partitions''':
+* UEFI/{{acronym|GPT|GUID Partition Table file system}}. Change UEFI to Legacy BIOS and convert GPT to {{acronym|MBR|Master Boot Record file format}}.
+* National symbols in password. If your keyboard has QWERTZ or AZERTY layout, then you can use symbols only from the following sets: [a-z][A-Z][0-9].
+* Conversion into a dynamic disk. System will not boot after the conversion.
+|-
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Performance </h2>
+|-
+|Cryptographic Algorithms for the x86 version are implemented in Assembly Language, and the implementation has maximum number of optimizations for the Intel Core i5-i7 processors, while still performing sufficiently fast on any other processors as well. Almost all possible enhancements to improve the performance have been applied, and in particular, - the AES algorithm code is being dynamically generated, with the optimization made for the usage of a particular key. On multiprocessor systems encryption operations can run in parallel, where DiskCryptor automatically chooses optimal parallel mode based on system configuration. DiskCryptor also is able to make use of hardware cryptography extensions, if your CPU supports them. [[Benchmark|DiskCryptor vs TrueCrypt Encryption Benchmark]].
+
+On the Intel Core 2 Quad Q6600 CPU, data encryption speed amounts to 104 MB/s per core. The maximum speed of reading the data from a single hard disk equals to 80 MB/s so it can work with up to 5 different disks without loss of performance, when using the aforementioned type of processor. In case if your disks are not operating under a constant high load, then it is possible to work with even higher number of disks, and on a weaker system, without losing the performance.
+|-
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Notable Usage Characteristics</h2>
+|-
+|For user's convenience, DiskCryptor's driver caches entered passwords in the kernel memory, and automatically chooses the appropriate password during the volume mount. If the right password is not detected, the program then brings up the dialogue window to ask for it. The passwords are cached in the non-swap memory and do not get into the page-file. Cached passwords can be erased via {{acronym|menu|Tools ? Clear Cached Passwords}} or you can switch off this feature in the program settings.
+
+External USB flash drives or any other removable volumes will be mounted automatically. DiskCryptor's files are required only to install the program and manage encrypted volumes and are not necessary for a day-to-day use. If all your partitions are encrypted with the same password it is required to enter it only once during the boot time.
+|-
+!
+
+<h2 style="background: #f6f6ff; font-size: 120%; font-weight: bold; border: 1px #a3bfb1 solid; margin: 0; padding: 0.2em 0.4em; text-align: left;">Security</h2>
+|-
+|DiskCryptor supports AES-256, Twofish and Serpent encryption algorithms. Extra cautions users can also choose to use a combination of cascaded algorithms, which would keep data safe even in case if one of the algorithms would be broken. The encryption key is randomly generated and is stored in an encrypted form, in the first sector of a volume. The guarantee of a safe cryptographic algorithm implementations, is that they are verified by a built-in test according to official test vectors, and open source code assures that no backdoors are present in the program.
+
+The source code of each release is signed with author's PGP key, which excludes the possibility of a modified code being distributed as a part of this project. The author of the program can guarantee the absence of backdoors only in the official, signed with the PGP key, program releases. The quality and the security of any outside modification or a derivative work cannot be guaranteed, and no complaints are accepted.
+
+'''See also''':
+* [[CryptoUsageRisks|Risks of using cryptographic software and possible ways of data leaks]]
+* [https://en.wikipedia.org/wiki/Comparison_of_disk_encryption_software Comparison of disk encryption software]
+|}
+|}
+
+{|style="width: 100%; margin-top: 0em;"
+|+ style="background-color:#E0E0E0;font-size:1px;height:8px;border:1px solid #aaa;-moz-border-radius-topright:0.5em;-moz-border-radius-topleft:0.5em;"|
+|style="color: #000"|
+{|style="width: 300px; border: 0px none; background: none;"
+|style="width: 300px; text-align: center; white-space: nowrap;"|
+<div style="font-size:150%; margin: 0; padding: 0.1em;">Contact details</div>
+|}
+|style="font-size: 90%; width: 80%;"|
+Please use this email address for contact: [mailto:ntldr@diskcryptor.net ntldr@diskcryptor.net]<br>
+If possible, please use secure communication by downloading PGP key [https://diskcryptor.net/storage/new_key.asc <0x1B6A24550F33E44A>] from key server.<br>
+Key fingerprint: <'''8B69 7E90 7B3D E193 E8E9 B9FE 1B6A 2455 0F33 E44A'''>
+|}
+
+{{Languages|Main_Page}}
+__NOTOC__

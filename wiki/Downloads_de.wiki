@@ -1,0 +1,23 @@
+{| border="0" width="100%" style="background-color:#FFFF80; font-size: 120%;" 
+! width="20%"| !! width="60%"| !! width="20%"|
+|-
+| 
+| 
+<div class="pw-head">Während Systempartition verschlüsseln Es wird ''dringend'' empfohlen:</div>
+* Bootfähige [[LiveCD/de|LiveCD mit DiskCryptor]] VOR der Verschlüsselung
+* {{acronym|Eine Sicherungskopie der Volume-Header|Tools ? Backup Header}} NACH der Verschlüsselung
+| 
+|-
+|
+|}
+
+== Download ==
+{{Download}}
+
+== Installation ==
+Holen Sie die letzte Version DiskCryptor von der Downloads-Seite, extrahieren Sie aus dem Archiv die für Ihre Architektur gültige Datei “dcrypt.exe” (32-Bit- oder 64-Bit-Version) und starten Sie sie. Sie werden aufgefordert, den Treiber zu installieren und das System neu zu starten. Nach dem Neustart kann das Programm verwendet werden. Das Update geht in analoger Weise. Sie können den Neustart in der Konsole mittels Kommando dccon -install (zum Aufdatieren dccon -update) durchführen.
+
+== Deinstallation ==
+Um das Programm vollständig zu Deinstallieren, wählen Sie im Menü den Punkt “File ? Uninstall Driver”, löschen Sie die Datei dcrypt.exe und führen Sie einen Neustart des Systems durch. Falls Ihre Systempartition verschlüsselt ist, können Sie den Treiber nicht deinstallieren, sondern Sie müssen zuerst die Systempartition entschlüsseln. Um das Programm aus der Konsole zu deinstallieren, geben Sie dccon -remove ein.
+
+{{Languages|Downloads}}

@@ -1,0 +1,42 @@
+{| border="0" width="100%" style="background-color:#FFFF80; font-size: 120%;" 
+! width="20%"| !! width="60%"| !! width="20%"|
+|-
+| 
+| 
+<div class="pw-head">While encrypting System partition it is ''strongly'' recommended to:</div>
+* Create [[LiveCD|bootable LiveCD with DiskCryptor]] BEFORE encryption
+* {{acronym|Backup volume header|Tools ? Backup Header}} AFTER encryption
+| 
+|-
+|
+|}
+
+==Download==
+{{Download}}
+
+== Installation ==
+To install the program:
+# Download installer or .zip package
+# Run 
+#* <tt>dcrypt_setup.exe</tt> (installer) or
+#* <tt>dcrypt.exe</tt> or <code>dccon -install</code> console command (archive)
+# You would be prompted to install DiskCryptor's driver and Reboot your system.
+
+After the reboot you can start to use the program. 
+
+The update of the program to a newer version could be performed in the same way (<code>dccon -update</code> console command).
+
+== Removal ==
+To completely remove the program:
+# Use
+#* Uninstaller,
+#* Program {{acronym|menu|File ? Uninstall Driver}} or 
+#* Run console command <code>dccon -remove</code>
+:: Please note, that if your system partition is encrypted it is required to decrypt it first in order to uninstall the driver.
+<ol start="2">
+<li> Delete all program files 
+<li> Reboot your system
+</ol>
+
+
+{{Languages}}
